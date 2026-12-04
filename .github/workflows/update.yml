@@ -1,0 +1,53 @@
+# Refreshes the country series from the World Bank WDI API (ITU's World Telecommunication/ICT Indicators) and the world and
+# regional workbook from ITU, then rebuilds data/*.csv. ITU issues its Facts and Figures workbook each November and the
+# World Bank refreshes its copy several times a year, so this runs monthly (7th, UTC) and commits only when the data
+# changed. A new final year in the world table also opens an issue: README and view text quote specific figures.
+name: update
+on:
+  schedule:
+    - cron: "23 6 7 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl
+      - name: Record the current last year of the world table
+        id: before
+        run: echo "year=$(awk -F, '$1=="World"{y=$3} END{print y}' data/world-and-regions.csv)" >> "$GITHUB_OUTPUT"
+      - name: Fetch the latest ITU and World Bank files
+        run: node scripts/fetch.mjs
+      - name: Build CSVs
+        run: python3 scripts/build.py
+      - name: Commit if the data changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ steps.before.outputs.year }}
+        run: |
+          if git diff --quiet -- data/; then
+            echo "data unchanged; nothing to commit"
+            exit 0
+          fi
+          after=$(awk -F, '$1=="World"{y=$3} END{print y}' data/world-and-regions.csv)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/ archive/
+          git commit -m "Update internet, mobile and broadband adoption from ITU and the World Bank (world table to $after)"
+          git push
+          if [ "$after" != "$BEFORE" ]; then
+            gh issue create --title "New ITU year: world table now runs to $after (was $BEFORE)" \
+              --body "The refresh job rebuilt data/ with a new final year. Update README.md, FACT.md (rerun python3 scripts/factcheck.py), archive/PROVENANCE.md and the datapackage.json description, version and view text, then run the dataset check."
+          fi

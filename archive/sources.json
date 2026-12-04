@@ -1,0 +1,77 @@
+{
+  "retrieved": "2026-12-04",
+  "files": [
+    {
+      "name": "itu-facts-and-figures-page.html",
+      "url": "https://www.itu.int/en/ITU-D/Statistics/Pages/facts/default.aspx",
+      "bytes": 79920,
+      "sha256": "a93e96a27ed936514ca6490f5229161deb4745ea091824c0251d1a8709bced2f"
+    },
+    {
+      "name": "itu-sdg-page.html",
+      "url": "https://www.itu.int/en/ITU-D/Statistics/Pages/SDGs-ITU-ICT-indicators.aspx",
+      "bytes": 103778,
+      "sha256": "823f14903b652b7f35ba99846b23bc1d2a58c5e2e61e84df0687613706d2c7b6"
+    },
+    {
+      "name": "itu-key-ict-indicator-aggregates.xlsx",
+      "url": "https://www.itu.int/en/ITU-D/Statistics/Documents/facts/ITU_regional_global_Key_ICT_indicator_aggregates_Nov_2026.xlsx",
+      "bytes": 122332,
+      "sha256": "f9a4f91991981105f05f536873ca6b6519a19b3bf57a92ffc4061bdc1dc5e0c7"
+    },
+    {
+      "name": "itu-sdg-17.8.1-internet-users.xlsx",
+      "url": "https://www.itu.int/en/ITU-D/Statistics/Documents/intlcoop/sdgs/2025%20SDG%2017.8.1_REV.xlsx",
+      "bytes": 635872,
+      "sha256": "1b3026d93a388b896f49a48b2cff272ff6c5fb77d3f75ebdd2edbbf29b9e0d7f"
+    },
+    {
+      "name": "itu-sdg-9.c.1-mobile-coverage.xlsx",
+      "url": "https://www.itu.int/en/ITU-D/Statistics/Documents/intlcoop/sdgs/2025%20SDG%209.c.1.xlsx",
+      "bytes": 1003147,
+      "sha256": "8598ccf5c9898befaff3203d8f153d99b55a2fd5613f758aa63cbd172373fa10"
+    },
+    {
+      "name": "itu-website-terms-of-use.html",
+      "url": "https://www.itu.int/en/about/Pages/terms-of-use.aspx",
+      "bytes": 96941,
+      "sha256": "3e3d88e8a85342eb05db801e3825fa9bfc1b32d64ee4eac6e08440f514413611"
+    },
+    {
+      "name": "wb-mobile-cellular-subscriptions-per-100.json",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/IT.CEL.SETS.P2?format=json&per_page=1000&date=2000:2030 (all pages, reduced to iso3,id,country,year,value)",
+      "bytes": 593279,
+      "sha256": "417e29d5359cf8a647d2980e6276968a8717e745ddfeb5f9a0d74ddfeee45c59"
+    },
+    {
+      "name": "wb-fixed-broadband-subscriptions-per-100.json",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.BBND.P2?format=json&per_page=1000&date=2000:2030 (all pages, reduced to iso3,id,country,year,value)",
+      "bytes": 585796,
+      "sha256": "5d14d68a4463f3c95e45fea0a89e1c5ca98763e81ec88e783ccd2b92ff069421"
+    },
+    {
+      "name": "wb-internet-users-pct.json",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?format=json&per_page=1000&date=2000:2030 (all pages, reduced to iso3,id,country,year,value)",
+      "bytes": 555630,
+      "sha256": "070859984f2859a246dd771f98a14dca33c7bb4a34e00560dd811038390ea641"
+    },
+    {
+      "name": "wb-countries.json",
+      "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "bytes": 113954,
+      "sha256": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce"
+    },
+    {
+      "name": "wb-datasets-licence.html",
+      "url": "https://datacatalog.worldbank.org/public-licenses",
+      "bytes": 17657,
+      "sha256": "f7106582fe705d8ea31c2bd7ef726636942b870104a88d882563b16bcece3910"
+    },
+    {
+      "name": "wb-terms-of-use-for-datasets.html",
+      "url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "bytes": 46521,
+      "sha256": "c534067add5e892b5f8a51a4f8a84a7d1f5d6ec51310e1ad3b26f8ec3410de19"
+    }
+  ]
+}
